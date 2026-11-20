@@ -2,6 +2,26 @@
 
 My Mods/Addons for the various eXo Projects
 
+## Project sizes
+Measured on the NAS copies in November 2026 (eXoDOS 6.04). Sizes are in GB.
+- **Download** is the size of the project folder as it is copied, before Setup. Everything is still zipped.
+- **After Setup** adds what Setup extracts from the Content zips (LaunchBox, metadata, images, manuals and game data). Setup keeps the zips, so both are counted. The games themselves stay zipped until each one is installed, and an installed game adds its unzipped size.
+- **Lite** leaves the game zips on the NAS. Each game is copied the first time it is installed, so a Lite install grows as games are played. eXoWin3x, eXoDemoScene and eXoIF have no Lite version.
+
+| Project | Regular download | Regular after Setup | Lite download | Lite after Setup |
+|---|---:|---:|---:|---:|
+| eXoWin3x | 345.8 | 349.7 | | |
+| eXoDOS | 649.7 | 782.1 | 6.1 | 12.7 |
+| eXoDREAMM | 111.3 | 127.2 | 14.9 | 30.8 |
+| eXoScummVM | 265.8 | 279.5 | 13.1 | 26.7 |
+| eXoDemoScene | 8.5 | 15.7 | | |
+| eXoIF | 29.8 | 56.0 | | |
+| eXoWin9x | 262.9 | 277.2 | 15.2 | 29.5 |
+| eXoDOS Media Pack | 220.6 | 463.7 | 2.1 | about 4.2 |
+| **All of the above** | **1,894.4** | **2,351.1** | **51.3** | **103.9** |
+
+The Lite total counts the Lite projects only. Adding full copies of eXoWin3x, eXoDemoScene and eXoIF in a Lite merge adds their Regular sizes. In a merged install Setup extracts only one LaunchBox.zip, so a merge is slightly smaller than the sum of its projects.
+
 ## /eXoDOS
 Built on the stock eXoDOS v6.04 files.
 - Setup eXoDOS.bat - Added NAS support for game download source (eXoDOS Lite)
