@@ -1,4 +1,7 @@
 :main
+rem Every folder change starts from the Setup folder (var) and tools are called by path. In the
+rem stock Setup one failed cd made the util cleanup delete the files and folders of the wrong folder.
+cd /d "%~dp0"
 set gamecnt=0
 @for %%A in (.\eXo\eXoScummVM\*.zip) do set /a gamecnt+=1
 set exolite=false
@@ -48,12 +51,13 @@ pause
 goto end
 )
 
-cd eXo\util
-if not exist CHOICE.exe unzip.exe -o -q util.zip CHOICE.EXE
+cd /d "%var%\eXo\util"
+if not exist CHOICE.exe .\unzip.exe -o -q util.zip CHOICE.EXE
 if not exist choice.exe goto MAJORERROR
-if not exist theme.bat unzip.exe -o -q util*.zip theme.bat
-call theme
-cd ..\..\
+if not exist theme.bat .\unzip.exe -o -q util*.zip theme.bat
+call .\theme
+cd /d "%var%"
+if not exist "%var%\eXo\util\CHOICE.EXE" goto nounzip
 
 if %content%==false goto keeptruckin
 if %content%==true (
@@ -82,12 +86,12 @@ if exist .\content\*books.zip .\eXo\util\unzip -o .\Content\*books.zip -d .\
 if exist .\content\*catalogs.zip .\eXo\util\unzip -o .\Content\*catalogs.zip -d .\
 if exist .\content\*soundtracks.zip .\eXo\util\unzip -o .\Content\*soundtracks.zip -d .\
 
-cd exo\util
-if exist ..\..\content\*magazines.zip eXoLBpm.exe -i - -"MS-DOS Magazines &amp; Newsletters" -Literature
-if exist ..\..\content\*books.zip eXoLBpm.exe -i - -"MS-DOS Books" -Literature
-if exist ..\..\content\*catalogs.zip eXoLBpm.exe -i - -"MS-DOS Catalogs" -Literature
-if exist ..\..\content\*soundtracks.zip eXoLBpm.exe -i - -"Soundtracks" -Audio
-cd ..\..
+cd /d "%var%\eXo\util"
+if exist ..\..\content\*magazines.zip .\eXoLBpm.exe -i - -"MS-DOS Magazines &amp; Newsletters" -Literature
+if exist ..\..\content\*books.zip .\eXoLBpm.exe -i - -"MS-DOS Books" -Literature
+if exist ..\..\content\*catalogs.zip .\eXoLBpm.exe -i - -"MS-DOS Catalogs" -Literature
+if exist ..\..\content\*soundtracks.zip .\eXoLBpm.exe -i - -"Soundtracks" -Audio
+cd /d "%var%"
 if exist .\data\*_tmp.xml del .\data\*_tmp.xml
 
 cls
@@ -119,12 +123,13 @@ if errorlevel = 2 goto end
 if errorlevel = 1 goto a1
 
 :a1
-cd eXo\util
-if not exist CHOICE.exe unzip.exe -o -q util*.zip CHOICE.EXE
+cd /d "%var%\eXo\util"
+if not exist CHOICE.exe .\unzip.exe -o -q util*.zip CHOICE.EXE
 if not exist choice.exe goto MAJORERROR
-if not exist theme.bat unzip.exe -o -q util*.zip theme.bat
-call theme
-cd ..\..\
+if not exist theme.bat .\unzip.exe -o -q util*.zip theme.bat
+call .\theme
+cd /d "%var%"
+if not exist "%var%\eXo\util\CHOICE.EXE" goto nounzip
 cls
 
 echo.
@@ -450,7 +455,7 @@ rem cd ..
 rem cd ..
 
 :skip
-cd eXo
+cd /d "%var%\eXo"
 .\util\unzip -o .\util\util*.zip -d .\util
 if exist .\util\OPT*.zip .\util\unzip -o .\util\OPT*.zip -d .\util\
 if exist .\util\EXT*.zip .\util\unzip -o .\util\EXT*.zip
@@ -465,7 +470,7 @@ md %USERPROFILE%\AppData\Roaming\ScummVM
 copy .\util\scummvm.ini %USERPROFILE%\AppData\Roaming\ScummVM\scummvm.ini
 )
 :skipsvm
-cd ..
+cd /d "%var%"
 goto xml
 
 :skipxtract
@@ -489,10 +494,10 @@ If errorlevel = 1 goto NOA
 :NOA
 if exist .\xml\ALL\*.xml copy .\xml\ALL\*.xml .\Data\Platforms\
 copy .\xml\Playlists\*.* .\Data\Playlists\
-cd xml
-call merge_parents
-call merge_platforms
-cd ..
+cd /d "%var%\xml"
+call .\merge_parents
+call .\merge_platforms
+cd /d "%var%"
 copy .\xml\Platforms.xml .\Data\
 copy .\xml\Parents.xml .\Data\
 if exist .\xml\MS-DOS.xml del .\xml\MS-DOS.xml
@@ -501,10 +506,10 @@ goto screen
 :YESA
 if exist .\xml\family\*.xml copy .\xml\family\*.xml .\Data\Platforms\
 copy .\xml\Playlists\*.* .\Data\Playlists\
-cd xml
-call merge_parents
-call merge_platforms
-cd ..
+cd /d "%var%\xml"
+call .\merge_parents
+call .\merge_platforms
+cd /d "%var%"
 copy .\xml\Platforms.xml .\Data\
 copy .\xml\Parents.xml .\Data\
 if exist .\xml\MS-DOS.xml del .\xml\MS-DOS.xml
@@ -521,25 +526,25 @@ If errorlevel = 2 goto WIN
 If errorlevel = 1 goto FULL
 
 :FULL
-cd eXo
+cd /d "%var%\eXo"
 cls
 if exist .\emulators\dosbox\options.conf .\util\ssr 0 fullscreen=false fullscreen=true .\emulators\dosbox\options.conf
 if exist ".\util\WIN.SEL" del ".\util\WIN.SEL"
 echo > ".\util\FULL.SEL"
-cd ..
+cd /d "%var%"
 goto res
 
 :WIN
-cd eXo
+cd /d "%var%\eXo"
 cls
 if exist .\emulators\dosbox\options.conf .\util\ssr 0 fullscreen=true fullscreen=false .\emulators\dosbox\options.conf
 if exist ".\util\FULL.SEL" del ".\util\FULL.SEL"
 echo > ".\util\WIN.SEL"
-cd ..
+cd /d "%var%"
 goto res
 
 :RES
-cd eXo
+cd /d "%var%\eXo"
 if exist .\util\SML.SEL del .\util\SML.SEL
 if exist .\util\MED.SEL del .\util\MED.SEL
 if exist .\util\LRG.SEL del .\util\LRG.SEL
@@ -647,15 +652,15 @@ if exist ".\util\nas_eXoScummVM.conf" del ".\util\nas_eXoScummVM.conf"
 goto ini
 
 :ini
-cd ..
+cd /d "%var%"
 
-cd exo\util
-if exist ..\..\content\*magazines.zip eXoLBpm.exe -i - -"MS-DOS Magazines &amp; Newsletters" -Literature
-if exist ..\..\content\*books.zip eXoLBpm.exe -i - -"MS-DOS Books" -Literature
-if exist ..\..\content\*catalogs.zip eXoLBpm.exe -i - -"MS-DOS Catalogs" -Literature
-if exist ..\..\content\*soundtracks.zip eXoLBpm.exe -i - -"Soundtracks" -Audio
+cd /d "%var%\eXo\util"
+if exist ..\..\content\*magazines.zip .\eXoLBpm.exe -i - -"MS-DOS Magazines &amp; Newsletters" -Literature
+if exist ..\..\content\*books.zip .\eXoLBpm.exe -i - -"MS-DOS Books" -Literature
+if exist ..\..\content\*catalogs.zip .\eXoLBpm.exe -i - -"MS-DOS Catalogs" -Literature
+if exist ..\..\content\*soundtracks.zip .\eXoLBpm.exe -i - -"Soundtracks" -Audio
 cls
-cd ..\..
+cd /d "%var%"
 
 .\eXo\util\ffplay.exe -v 0 -nodisp -autoexit .\eXo\util\max.mp3
 cls
@@ -691,5 +696,18 @@ echo.
 echo If either of these files are missing, you will need to go back to your torrent client and redownload them.
 echo.
 pause
+
+goto end
+
+:nounzip
+cls
+echo.
+echo ERROR
+echo.
+echo unzip.exe or CHOICE.EXE could not be used in %var%\eXo\util\
+echo Setup needs them to unpack the util file. Copy the whole project folder again and re-run Setup.
+echo.
+pause
+goto end
 
 :end

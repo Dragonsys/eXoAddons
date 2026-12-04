@@ -2,6 +2,8 @@
 
 My Mods/Addons for the various eXo Projects
 
+All Setup files here (and the .nas copies in eXoDOS_nasutil) change folders from their own folder and call their tools by path. In the stock Setups one failed cd makes the util cleanup delete the files and folders of the wrong folder. If unzip.exe or CHOICE.EXE cannot be used, Setup now stops with an error instead of looping.
+
 ## Project sizes
 Measured on the NAS copies in November 2026 (eXoDOS 6.04). Sizes are in GB.
 - **Download** is the size of the project folder as it is copied, before Setup. Everything is still zipped.
