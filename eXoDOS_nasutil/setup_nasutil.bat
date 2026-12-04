@@ -1,11 +1,14 @@
 @echo off
 rem Run from eXo\util\eXoDOS_nasutil after Setup has finished.
 rem Each project: name, games folder, most zips a Lite copy can have, settings file, installer, NAS installer, launchers
+rem (a project without an installer only gets its settings file)
 set configured=0
 if exist "..\..\..\Setup eXoDOS.bat" call :configure eXoDOS eXoDOS 7000 nas.conf install.bat install.nas
 if exist "..\..\..\Setup eXoDREAMM.bat" call :configure eXoDREAMM eXoDREAMM 30 nas_eXoDREAMM.conf install_drm.bat install_drm.nas "launch_drm.bat launch_drm_verify.bat"
 if exist "..\..\..\Setup eXoScummVM.bat" call :configure eXoScummVM eXoScummVM 100 nas_eXoScummVM.conf install_svm.bat install_svm.nas "launch_svm.bat"
 if exist "..\..\..\Setup eXoWin9x.bat" call :configure eXoWin9x eXoWin9x 100 nas_eXoWin9x.conf install9x.bat install9x.nas "9xlaunch.bat 9xlaunch86Box.bat 9xlaunch86BoxME.bat 9xlaunchPCBox.bat 9xSetup86BoxME.bat"
+rem eXoWin3x v6 has the NAS copy built in, so only its settings file is written
+if exist "..\..\..\Setup eXoWin3x.bat" if exist "..\utilWin3x.zip" call :configure eXoWin3x eXoWin3x 100 nas_eXoWin3x.conf
 if %configured%==0 (
 	cls
 	echo.
@@ -46,6 +49,7 @@ set /P naspath=Enter the full path of the %~1 folder on the network share:
 if not defined naspath goto configureN
 if "%naspath:~-1%"=="\" set naspath=%naspath:~0,-1%
 >"..\%~4" echo %naspath%
+if "%~5"=="" exit /B
 copy /Y "..\%~5" "..\%~n5.bak"
 copy /Y "%~6" "..\%~5"
 for %%F in (%~7) do (

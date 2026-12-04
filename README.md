@@ -10,14 +10,14 @@ Measured on the NAS copies in November 2026 (eXoDOS 6.04). Sizes are in GB.
 
 | Project | Regular download | Regular after Setup | Lite download | Lite after Setup |
 |---|---:|---:|---:|---:|
-| eXoWin3x | 345.8 | 349.7 | | |
+| eXoWin3x | 345.8 | 349.7 | - | - |
 | eXoDOS | 649.7 | 782.1 | 6.1 | 12.7 |
 | eXoDREAMM | 111.3 | 127.2 | 14.9 | 30.8 |
 | eXoScummVM | 265.8 | 279.5 | 13.1 | 26.7 |
-| eXoDemoScene | 8.5 | 15.7 | | |
-| eXoIF | 29.8 | 56.0 | | |
+| eXoDemoScene | 8.5 | 15.7 | - | - |
+| eXoIF | 29.8 | 56.0 | - | - |
 | eXoWin9x | 262.9 | 277.2 | 15.2 | 29.5 |
-| eXoDOS Media Pack | 220.6 | 463.7 | 2.1 | about 4.2 |
+| eXoDOS Media Pack | 220.6 | 463.7 | 2.1 | 4.2 |
 | **All of the above** | **1,894.4** | **2,351.1** | **51.3** | **103.9** |
 
 The Lite total counts the Lite projects only. Adding full copies of eXoWin3x, eXoDemoScene and eXoIF in a Lite merge adds their Regular sizes. In a merged install Setup extracts only one LaunchBox.zip, so a merge is slightly smaller than the sum of its projects.
@@ -41,7 +41,7 @@ Built on the stock eXoDOS v6.04 files.
 
 ## /eXoDOS_nasutil
 - quick addon used to install & setup NAS support after Setup has already been run
-- Supports eXoDOS v6.04 Lite, eXoDREAMM Lite, eXoScummVM Lite and eXoWin9x Lite, including merged installs
+- Supports eXoDOS v6.04 Lite, eXoDREAMM Lite, eXoScummVM Lite, eXoWin9x Lite and eXoWin3x v6 Lite, including merged installs
 - Run setup_nasutil.bat from eXo\util\eXoDOS_nasutil
 
 ## /eXoDREAMM
@@ -63,9 +63,23 @@ Built on the stock eXoWin9x files. Games are copied from the matching year folde
 - eXo/util/9x*.bat - Launchers no longer try to start a game that was not installed
 - nas.patch - The same changes as a diff against the stock files
 
+## /eXoWin3x and /eXoWin3x_v6
+eXoWin3x v6: the stock eXoWin3x v2 (January 2021) moved to the eXo v6 framework, so it merges with eXoDOS, eXoWin9x and the other v6 projects and has a Lite version. The game zips and each game's DOSBox settings are unchanged.
+- eXoWin3x_v6/make_win3x_v6.bat - builds the v6 project from the stock eXoWin3x folder. The stock eXoWin9x and eXoDOS folders must sit next to it, because LaunchBox, the eXo plugin, the DOSBox builds and the tools come from them. Add /nogames to build a Lite copy without the game zips
+- eXoWin3x_v6/make_win3x_v6.ps1 - does the work. -Report only checks the sources (every launcher must have a game zip holding its launch folder) and -NoZipCheck skips that check, which is slow over a network
+- eXoWin3x/Setup eXoWin3x.bat - the eXo v6 Setup (from eXoWin9x), with the network share question for Lite copies. The npcap question only appears when eXoWin9x is merged in. Every folder change starts from the Setup folder and the tools are called by path, because in the stock Setup one failed cd makes the util cleanup delete the files and folders of the wrong folder
+- eXoWin3x/eXo/util/launch3x.bat, install3x.bat, altlaunch3x.bat - shared scripts that every game's launcher, install.bat and Alternate Launcher.bat call. They apply the global fullscreen, window size and aspect settings, back up and restore saves on uninstall and reinstall, and copy games from the NAS when eXo\util\nas_eXoWin3x.conf exists
+- eXo/util/dosbox3x.txt (made by the build) - the 43 games that do not use DOSBox ECE r4230. Every DOSBox build eXoWin3x v2 used is file-for-file the same as one eXo v6 ships in eXo\emulators\dosbox, except svn_2 (one game), which ships in EXTWin3x.zip inside utilWin3x.zip
+- The LaunchBox platform is renamed from "Windows 3x" to "Windows 3.X", the name LaunchBox and eXoWin9x v6 already use for it. LaunchBox and the eXo plugin are the eXoWin9x v6 versions (LaunchBox 13.24 instead of 11.9)
+- The old game download links no longer work, so downloads were removed
+```bat
+make_win3x_v6.bat "\\192.168.1.10\Media\Games\eXo\eXoWin3x" "\\192.168.1.10\Media\Games\eXo\eXoWin3x-v6"
+```
+merge_eXo.bat, make_lite.bat and setup_nasutil.bat use an eXoWin3x-v6 folder next to the other projects.
+
 ## /eXo_Lite
 - make_lite.bat - creates a Lite copy of a project without its game zips and adds the NAS scripts from this repo
-- Currently supports eXoDREAMM, eXoScummVM and eXoWin9x
+- Currently supports eXoDREAMM, eXoScummVM, eXoWin9x and eXoWin3x (the v6 build)
 ### Example
 ```bat
 make_lite.bat eXoDREAMM "\\192.168.1.10\Media\Games\eXo\eXoDREAMM" "D:\eXoDREAMM_Lite"
@@ -89,11 +103,12 @@ make_media_lite.bat "\\192.168.1.10\Media\Games\eXo\eXoDOS Media Pack\eXoDOS" "D
 - merge_projects.bat - copy all eXo Projects to a single install folder and run the installer which merges them into a single install. Run it from the destination folder
 - merge_eXo.bat - merges every supported project into one new folder in a single run. It asks for Regular or Lite, the folder that holds the project folders (for example \\192.168.1.10\Media\Games\eXo) and the destination, then copies the projects, runs Setup once and, for Lite, sets up the NAS game copies for each project. Run it from this repo, since Lite merges use the NAS scripts in the project folders here
   - Regular: full copies of eXoWin3x, eXoDOS, eXoDREAMM, eXoScummVM, eXoDemoScene, eXoIF and eXoWin9x
-  - Lite: eXoDOS (the official eXoDOS_Lite folder when present), eXoDREAMM, eXoScummVM and eXoWin9x without their games, with optional full copies of the projects that have no Lite version
+  - Lite: eXoDOS (the official eXoDOS_Lite folder when present), eXoDREAMM, eXoScummVM, eXoWin9x and eXoWin3x without their games, with optional full copies of the projects that have no Lite version
+  - eXoWin3x comes from the eXoWin3x-v6 folder when there is one. The stock eXoWin3x v2 has no Lite version and its games may not start in a merged install
   - Offers the eXoDOS Media Pack when it is found. In Lite mode it offers the Lite Media Pack, Full or None. Lite uses an eXoDOS Media Pack Lite folder next to the projects when there is one, otherwise it makes one in the new install
   - merge_eXo.bat /dryrun lists what would be copied without changing anything
 ### TODO
 - TBD
 
 ## To Create
-- Lite edition of eXoWin3x
+- Nothing planned

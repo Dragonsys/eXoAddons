@@ -23,8 +23,11 @@ echo.
 echo Copies the supported eXo projects into one new folder and runs Setup once for all of them.
 echo.
 echo   Regular - full copies of eXoWin3x, eXoDOS, eXoDREAMM, eXoScummVM, eXoDemoScene, eXoIF and eXoWin9x
-echo   Lite    - eXoDOS, eXoDREAMM, eXoScummVM and eXoWin9x without their games. Each game is
-echo             copied from the network share the first time you install it.
+echo   Lite    - eXoWin3x, eXoDOS, eXoDREAMM, eXoScummVM and eXoWin9x without their games. Each game
+echo             is copied from the network share the first time you install it.
+echo.
+echo eXoWin3x is taken from an eXoWin3x-v6 folder (made with eXoWin3x_v6\make_win3x_v6.bat) when
+echo there is one. The stock eXoWin3x v2 has no Lite version and its games may not start in a merge.
 echo.
 echo eXoAppleIIGS is not supported until it moves to the eXo v6 framework.
 echo.
@@ -162,9 +165,10 @@ if %dryrun%==true (
 
 echo.
 echo ===== Running Setup eXo%last%.bat =====
+call set "nasdir=%%nas_%last%%%"
 if defined lite_%last% (
 	echo When Setup asks whether the games are on a network share, answer Yes and enter:
-	echo   %base%\eXo%last%
+	echo   %nasdir%
 	echo This script sets up the share for the other Lite projects afterwards.
 )
 echo.
@@ -204,17 +208,23 @@ goto end
 rem ---------------------------------------------------------------------------
 
 :find
-rem %1 = project. Sets src_P, type_P (full, litecopy or litemake) and lite_P.
+rem %1 = project. Sets src_P, type_P (full, litecopy or litemake), lite_P and nas_P
+rem (the full project folder that Lite games are copied from).
 set "src_%1="
 set "type_%1="
 set "lite_%1="
+set "nas_%1="
+set "dir=%base%\eXo%1"
+rem eXoWin3x comes from the v6 build when there is one
+if "%1"=="Win3x" if exist "%base%\eXoWin3x-v6\Setup eXoWin3x.bat" set "dir=%base%\eXoWin3x-v6"
 if %mode%==Regular goto findfull
 set lite=false
 for %%L in (DOS DREAMM ScummVM Win9x) do if /i "%1"=="%%L" set lite=true
+if "%1"=="Win3x" if exist "%dir%\eXo\util\utilWin3x.zip" set lite=true
 if %lite%==false goto findnonlite
-if not exist "%base%\eXo%1\Setup eXo%1.bat" exit /B
-if not exist "%base%\eXo%1\eXo\eXo%1\" (
-	echo eXo%1 was skipped: its games folder "%base%\eXo%1\eXo\eXo%1" was not found.
+if not exist "%dir%\Setup eXo%1.bat" exit /B
+if not exist "%dir%\eXo\eXo%1\" (
+	echo eXo%1 was skipped: its games folder "%dir%\eXo\eXo%1" was not found.
 	exit /B
 )
 if not exist "%repo%\eXo%1\Setup eXo%1.bat" (
@@ -224,7 +234,8 @@ if not exist "%repo%\eXo%1\Setup eXo%1.bat" (
 set "lite_%1=1"
 set "last=%1"
 set "type_%1=litemake"
-set "src_%1=%base%\eXo%1"
+set "src_%1=%dir%"
+set "nas_%1=%dir%"
 if not "%1"=="DOS" exit /B
 rem Use the official eXoDOS Lite when it is there
 if exist "%base%\eXoDOS_Lite\Setup eXoDOS.bat" (
@@ -238,22 +249,28 @@ if exist "%base%\eXoDOS_Lite\eXoDOS\Setup eXoDOS.bat" (
 exit /B
 
 :findnonlite
-if exist "%base%\eXo%1\Setup eXo%1.bat" set "nonlite=%nonlite% eXo%1"
+if exist "%dir%\Setup eXo%1.bat" set "nonlite=%nonlite% eXo%1"
+if exist "%dir%\Setup eXo%1.bat" set "src_%1=%dir%"
 exit /B
 
 :findfull
-if not exist "%base%\eXo%1\Setup eXo%1.bat" exit /B
+if not exist "%dir%\Setup eXo%1.bat" exit /B
 set "type_%1=full"
-set "src_%1=%base%\eXo%1"
+set "src_%1=%dir%"
 set "last=%1"
+if "%1"=="Win3x" if not exist "%dir%\eXo\util\utilWin3x.zip" (
+	echo NOTE: eXoWin3x v2 was found, not the v6 build. Its games may not start in a merged
+	echo       install. Make the v6 build with eXoWin3x_v6\make_win3x_v6.bat to fix this.
+)
 exit /B
 
 :addfull
-rem %1 = eXoName
+rem %1 = eXoName. src_P was set when the project was found.
 set "p=%1"
 set "p=%p:~3%"
 set "type_%p%=full"
-set "src_%p%=%base%\eXo%p%"
+call set "chk=%%src_%p%%%"
+if not defined chk set "src_%p%=%base%\eXo%p%"
 exit /B
 
 :findlast
@@ -274,7 +291,7 @@ call set "src=%%src_%1%%"
 if not defined type exit /B
 if "%type%"=="full" echo   eXo%1 - full copy from %src%
 if "%type%"=="litecopy" echo   eXo%1 - official Lite copy from %src%, games from %base%\eXo%1
-if "%type%"=="litemake" echo   eXo%1 - Lite copy made from %src% without its games
+if "%type%"=="litemake" echo   eXo%1 - Lite copy made from %src% without its games, games from %src%
 exit /B
 
 :copy
@@ -309,9 +326,11 @@ exit /B
 :conf
 if not defined lite_%1 exit /B
 if "%1"=="DOS" (set "conf=nas.conf") else (set "conf=nas_eXo%1.conf")
+call set "nasdir=%%nas_%1%%"
+if not defined nasdir set "nasdir=%base%\eXo%1"
 if not exist "%dest%\eXo\util\" md "%dest%\eXo\util"
->"%dest%\eXo\util\%conf%" echo %base%\eXo%1
-echo   eXo%1 games: %base%\eXo%1
+>"%dest%\eXo\util\%conf%" echo %nasdir%
+echo   eXo%1 games: %nasdir%
 exit /B
 
 :medialite
