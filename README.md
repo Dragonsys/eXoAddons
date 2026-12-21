@@ -2,6 +2,8 @@
 
 My Mods/Addons for the various eXo Projects
 
+To report a problem or ask for a feature, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 All Setup files here (and the .nas copies in eXoDOS_nasutil) change folders from their own folder and call their tools by path. In the stock Setups one failed cd makes the util cleanup delete the files and folders of the wrong folder. If unzip.exe or CHOICE.EXE cannot be used, Setup now stops with an error instead of looping.
 
 ## Project sizes
