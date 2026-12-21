@@ -2,6 +2,8 @@
 
 All notable changes to this repo are listed here. Versions follow [Semantic Versioning 2.0.0](https://semver.org/).
 
+## [Unreleased]
+
 ## [1.0.0] - 2026-12-21
 The first versioned release. It collects the work since the repo started in 2023.
 
