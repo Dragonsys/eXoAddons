@@ -1,6 +1,10 @@
-# eXoDOS
+# eXoAddons
 
 My Mods/Addons for the various eXo Projects
+
+This is an unofficial collection of add-ons. It is not part of the eXo projects, and the eXo team does not support it.
+
+To report a problem or ask for a feature, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 All Setup files here (and the .nas copies in eXoDOS_nasutil) change folders from their own folder and call their tools by path. In the stock Setups one failed cd makes the util cleanup delete the files and folders of the wrong folder. If unzip.exe or CHOICE.EXE cannot be used, Setup now stops with an error instead of looping.
 
@@ -114,3 +118,12 @@ make_media_lite.bat "\\192.168.1.10\Media\Games\eXo\eXoDOS Media Pack\eXoDOS" "D
 
 ## To Create
 - Nothing planned
+
+## Checks
+GitHub Actions (.github/workflows/check.yml) runs on every push to main and dev and on every pull request:
+- tests/lint.ps1 - every .ps1 must parse, and every goto and call :label in the batch files must name a label that exists
+- PSScriptAnalyzer on the .ps1 scripts (errors fail the check, warnings are shown)
+- tests/run.ps1 - every Setup and its .nas copy must change folders from its own folder, call its tools by path, guard the util cleanup and stop when unzip.exe cannot be used
+- a SonarQube Cloud scan (sonar-project.properties)
+
+Run the same checks locally with `powershell -File tests\lint.ps1` and `powershell -File tests\run.ps1`.
