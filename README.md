@@ -1,6 +1,8 @@
-# eXoDOS
+# eXoAddons
 
 My Mods/Addons for the various eXo Projects
+
+This is an unofficial collection of add-ons. It is not part of the eXo projects, and the eXo team does not support it.
 
 To report a problem or ask for a feature, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
