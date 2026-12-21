@@ -6,7 +6,7 @@ Thanks for helping. This repo holds my add-ons for the eXo projects: the NAS (Li
 - A problem with a stock eXo file, a game or its settings belongs with the eXo project. If you are not sure which it is, open an issue here and say so.
 
 ## Before you open an issue
-- Search the [open and closed issues](https://github.com/Dragonsys/eXoDOS/issues?q=is%3Aissue). If one already covers it, add what you know there instead of opening a new one.
+- Search the [open and closed issues](https://github.com/Dragonsys/eXoAddons/issues?q=is%3Aissue). If one already covers it, add what you know there instead of opening a new one.
 - Read the section of the [README](README.md) for the folder you are using. It says which stock version each folder is built on and how to install it.
 - Keep to one problem or one request per issue. Two problems in one issue are easy to lose track of.
 
@@ -36,7 +36,7 @@ A good feature request explains the need before the solution. Please include:
 I decide what fits this repo. A request may be closed if it belongs in the eXo projects themselves or would break the stock layout they expect.
 
 ## Security problems
-Do not report security problems in a public issue. Use [Report a vulnerability](https://github.com/Dragonsys/eXoDOS/security/advisories/new) on the repo's Security tab, which sends it to me privately. Examples are a script that can delete files outside its own folder, or one that runs files it should not trust.
+Do not report security problems in a public issue. Use [Report a vulnerability](https://github.com/Dragonsys/eXoAddons/security/advisories/new) on the repo's Security tab, which sends it to me privately. Examples are a script that can delete files outside its own folder, or one that runs files it should not trust.
 
 ## Pull requests
 - Open or find an issue first, so we agree on the change before you write it.
