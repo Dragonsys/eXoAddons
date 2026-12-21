@@ -46,3 +46,4 @@ Do not report security problems in a public issue. Use [Report a vulnerability](
 - Every folder change in a Setup or install script must start from a known folder (`cd /d "%var%\eXo\util"`, not `cd exo`), and tools must be called by path (`.\unzip.exe`). A failed `cd` must never let a cleanup step run in the wrong folder.
 - Run `powershell -File tests\lint.ps1` and `powershell -File tests\run.ps1` before you push. GitHub Actions runs them on every pull request, along with PSScriptAnalyzer and a SonarQube Cloud scan, and all of them must pass.
 - Say how you tested it: which projects, Regular or Lite, merged or not.
+- I keep VERSION and CHANGELOG.md up to date when changes are merged, so you do not need to change them.
