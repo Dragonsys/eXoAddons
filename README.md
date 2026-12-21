@@ -4,7 +4,7 @@ My Mods/Addons for the various eXo Projects
 
 This is an unofficial collection of add-ons. It is not part of the eXo projects, and the eXo team does not support it.
 
-Version 1.0.0 (the VERSION file holds the current one). What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
+The latest release is 1.0.0. The VERSION file holds the version being worked on. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 To report a problem or ask for a feature, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
