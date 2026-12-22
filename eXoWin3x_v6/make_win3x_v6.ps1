@@ -221,7 +221,7 @@ elseif (Test-Path -LiteralPath $gamesDir) {
 else { Write-Host "No games folder at $gamesDir, so the game zips were not checked." }
 foreach ($p in $problems) { Write-Warning $p }
 
-if ($Report) { Write-Host 'Report only, nothing was written.'; return }
+if ($Report) { Write-Host 'Report only: nothing was written.'; return }
 
 # ---------------------------------------------------------------- build
 $Dest = [IO.Path]::GetFullPath($Dest).TrimEnd('\')
@@ -378,4 +378,4 @@ finally {
 
 Write-Host ''
 Write-Host "eXoWin3x v6 was built in $Dest"
-if ($problems.Count) { Write-Host "$($problems.Count) problem(s) were found with the game zips; see the warnings above." }
+if ($problems.Count) { Write-Host "$($problems.Count) problem(s) found with the game zips; see the warnings above." }

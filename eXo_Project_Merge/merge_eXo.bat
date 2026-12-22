@@ -18,9 +18,9 @@ set tries=0
 
 cls
 echo eXo Project Merge
-if %dryrun%==true echo DRY RUN: nothing will be copied or changed.
+if %dryrun%==true echo Dry run: nothing will be copied or changed.
 echo.
-echo Copies the supported eXo projects into one new folder and runs Setup once for all of them.
+echo This copies the supported eXo projects into one new folder and runs Setup once for all of them.
 echo.
 echo   Regular - full copies of eXoWin3x, eXoDOS, eXoDREAMM, eXoScummVM, eXoDemoScene, eXoIF and eXoWin9x
 echo   Lite    - eXoWin3x, eXoDOS, eXoDREAMM, eXoScummVM and eXoWin9x without their games. Each game

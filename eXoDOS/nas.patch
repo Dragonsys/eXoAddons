@@ -40,13 +40,13 @@ index 83a889e..0092670 100644
 +if %exolite%==true (
 +	cls
 +	echo.
-+	echo Would you like to enable downloading from a network share instead of torrent?
++	echo Would you like to download games from a network share instead of by torrent?
 +	echo.
-+	echo Choosing Yes will attempt to set a network share location for the full eXoDOS
-+	echo location, to use for downloading games from instead of using the torrent, when
-+	echo eXoDOS Lite is installed and the game has not yet been downloaded.
++	echo Choosing Yes lets you enter the location of the full eXoDOS folder on your network
++	echo share. With eXoDOS Lite, a game that has not been downloaded yet is then copied
++	echo from there instead of being fetched by torrent.
 +	echo.
-+	echo Choosing No will leave the default of using torrent downloads.
++	echo Choosing No keeps downloading games by torrent.
 +	echo.
 +	.\util\choice /C:YN /N [Y]es or [N]o
 +
@@ -57,7 +57,7 @@ index 83a889e..0092670 100644
 +
 +:nasY
 +cls
-+set /P naspath=Enter Full Network Share Path: 
++set /P naspath=Enter the full path of the eXoDOS folder on the network share: 
 +if not defined naspath goto nasN
 +if "%naspath:~-1%"=="\" set naspath=%naspath:~0,-1%
 +>".\util\nas.conf" echo %naspath%
@@ -127,9 +127,9 @@ index 9b6fe29..b8bd8c7 100644
 +.\util\setconsole.exe /reset
 +cls
 +echo.
-+echo It appears you have not copied this game yet.
++echo This game has not been copied from the network share yet.
 +echo.
-+echo Would you like to copy %GameName% from the network share?
++echo Would you like to copy %GameName% now?
 +echo.
 +.\util\choice /C:YN /N [Y]es or [N]o
 +
@@ -167,8 +167,8 @@ index 9b6fe29..b8bd8c7 100644
 +echo.
 +echo Would you like to delete the game zip files?
 +echo.
-+echo NOTE: If you choose yes, then the next time you install this game, you will have
-+echo to copy the files from the network share again.
++echo NOTE: If you choose yes, the game will be copied from the network share again
++echo the next time you install it.
 +echo.
 +.\util\choice /C:YN /N [Y]es or [N]o
 +

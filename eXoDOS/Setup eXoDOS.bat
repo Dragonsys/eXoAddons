@@ -630,13 +630,13 @@ goto nas
 if %exolite%==true (
 	cls
 	echo.
-	echo Would you like to enable downloading from a network share instead of torrent?
+	echo Would you like to download games from a network share instead of by torrent?
 	echo.
-	echo Choosing Yes will attempt to set a network share location for the full eXoDOS
-	echo location, to use for downloading games from instead of using the torrent, when
-	echo eXoDOS Lite is installed and the game has not yet been downloaded.
+	echo Choosing Yes lets you enter the location of the full eXoDOS folder on your network
+	echo share. With eXoDOS Lite, a game that has not been downloaded yet is then copied
+	echo from there instead of being fetched by torrent.
 	echo.
-	echo Choosing No will leave the default of using torrent downloads.
+	echo Choosing No keeps downloading games by torrent.
 	echo.
 	.\util\choice /C:YN /N [Y]es or [N]o
 
@@ -647,7 +647,7 @@ goto nasN
 
 :nasY
 cls
-set /P naspath=Enter Full Network Share Path: 
+set /P naspath=Enter the full path of the eXoDOS folder on the network share: 
 if not defined naspath goto nasN
 if "%naspath:~-1%"=="\" set naspath=%naspath:~0,-1%
 >".\util\nas.conf" echo %naspath%
