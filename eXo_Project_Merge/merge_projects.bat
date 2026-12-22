@@ -2,14 +2,13 @@
 cd /d "%~dp0"
 set "dest=%~dp0."
 cls
-echo Make sure you are running this script from the directory you want all
-echo the Merged eXo Projects to be installed in.
+echo Run this script from the folder you want the merged eXo projects installed in.
 echo.
-echo eXoAppleIIGS is not currently supported. It will be added once the
-echo project is updated to the newer eXo v6 framework.
+echo eXoAppleIIGS is not supported yet. It will be added once the project moves to the
+echo newer eXo v6 framework.
 pause
 cls
-CHOICE /C MC /M "Select if you want to [M]ove or [C]opy the source files"
+CHOICE /C MC /M "Do you want to [M]ove or [C]opy the source files"
 set moveFiles=%ERRORLEVEL%
 set installer=
 
@@ -93,7 +92,7 @@ IF NOT EXIST "%dest%\Setup eXo%installer%.bat" (
 	pause
 	GOTO end
 )
-echo Current installer is "Setup eXo%installer%.bat"
+echo The installer to run is "Setup eXo%installer%.bat"
 CHOICE /C YN /M "Would you like to run the installer now? [Y]es or [N]o"
 IF %ERRORLEVEL% EQU 1 START "" /D "%dest%" "Setup eXo%installer%.bat"
 GOTO end

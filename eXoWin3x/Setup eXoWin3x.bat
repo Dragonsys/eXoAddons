@@ -1,6 +1,6 @@
 :main
 rem eXoWin3x v6 Setup, built from the eXo v6 Setup used by eXoWin9x.
-rem A Lite copy (100 game zips or fewer) is offered NAS game copies at the end.
+rem At the end, a Lite copy (100 game zips or fewer) is asked whether to copy its games from a network share.
 rem Every folder change uses the Setup folder (var) as its base. The stock Setup used bare
 rem cd commands, so one failed cd made the util cleanup delete the wrong folder.
 cd /d "%~dp0"

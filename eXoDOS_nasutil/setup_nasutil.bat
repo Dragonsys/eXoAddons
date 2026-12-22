@@ -1,6 +1,6 @@
 @echo off
 rem Run from eXo\util\eXoDOS_nasutil after Setup has finished.
-rem Each project: name, games folder, most zips a Lite copy can have, settings file, installer, NAS installer, launchers
+rem Arguments for :configure, in order: project name, games folder, the most zips a Lite copy can have, settings file, installer, NAS installer and launchers
 rem (a project without an installer only gets its settings file)
 set configured=0
 if exist "..\..\..\Setup eXoDOS.bat" call :configure eXoDOS eXoDOS 7000 nas.conf install.bat install.nas

@@ -503,9 +503,9 @@ goto exit
 .\util\setconsole.exe /reset
 cls
 echo.
-echo It appears you have not copied this game yet.
+echo This game has not been copied from the network share yet.
 echo.
-echo Would you like to copy %GameName% from the network share?
+echo Would you like to copy %GameName% now?
 echo.
 .\util\choice /C:YN /N [Y]es or [N]o
 
@@ -543,8 +543,8 @@ cls
 echo.
 echo Would you like to delete the game zip files?
 echo.
-echo NOTE: If you choose yes, then the next time you install this game, you will have
-echo to copy the files from the network share again.
+echo NOTE: If you choose yes, the game will be copied from the network share again
+echo the next time you install it.
 echo.
 .\util\choice /C:YN /N [Y]es or [N]o
 

@@ -17,6 +17,6 @@ exit /B 0
 :usage
 echo Usage: make_media_lite.bat "FULL MEDIA PACK FOLDER" "NEW LITE FOLDER"
 echo   for example: make_media_lite.bat "\\192.168.1.10\Media\Games\eXo\eXoDOS Media Pack\eXoDOS" "D:\eXoDOS Media Pack Lite"
-echo To only see what would be kept and left on the share:
+echo To just see what would be kept and what would stay on the share:
 echo   powershell -ExecutionPolicy Bypass -File make_media_lite.ps1 -Source "FULL MEDIA PACK FOLDER" -Report
 exit /B 1
